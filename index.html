@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Usuarios</title>
+</head>
+<body>
+  <h1>Lista de usuarios</h1>
+  <div id="usuarios"></div>
+
+  <script>
+    fetch('Backend/APIS/obtenerUsuarios.php')
+      .then(res => res.json())
+      .then(data => {
+        console.log(data);
+        const contenedor = document.getElementById('usuarios');
+        contenedor.innerHTML = data.map(u => `<p>${u.nombres}</p>`).join('');
+      })
+      .catch(err => console.error('Error:', err));
+  </script>
+</body>
+</html>
